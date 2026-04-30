@@ -1,15 +1,15 @@
-# Organizador de Portfolios API
+# Organizador de Portfólios API
 
-API REST para autenticacao de usuarios e organizacao de links de portfolios pessoais, utilizando Express, JWT e banco de dados em memoria.
+API REST para autenticação de usuários e organização de links de portfólios pessoais, desenvolvida com Express, JWT e armazenamento em memória.
 
 ## Objetivo
 
-Permitir que cada usuario:
+Permitir que cada usuário:
 
-- crie uma conta e faca login;
-- cadastre links de projetos do seu portfolio;
-- liste, consulte, atualize e remova seus proprios registros;
-- acesse a documentacao Swagger pela propria API.
+- crie uma conta e faça login;
+- cadastre links de projetos do seu portfólio;
+- liste, consulte, atualize e remova apenas os seus próprios registros;
+- acesse a documentação Swagger pela própria API.
 
 ## Tecnologias
 
@@ -18,6 +18,10 @@ Permitir que cada usuario:
 - JSON Web Token (JWT)
 - Swagger UI Express
 - YAMLJS
+- Mocha
+- Chai
+- Supertest
+- Mochawesome
 
 ## Estrutura do Projeto
 
@@ -52,40 +56,40 @@ test/
   api.test.api.js
 ```
 
-## Regras de Negocio
+## Regras de Negócio
 
-- O usuario precisa estar autenticado para acessar os endpoints de portfolios.
-- Cada portfolio pertence a um unico usuario.
-- Um usuario nao pode visualizar, editar ou excluir portfolios de outro usuario.
-- Os campos `name`, `url`, `mainTechnology` e `status` sao obrigatorios no cadastro e atualizacao do portfolio.
+- O usuário precisa estar autenticado para acessar os endpoints de portfólios.
+- Cada portfólio pertence a um único usuário.
+- Um usuário não pode visualizar, editar ou excluir portfólios de outro usuário.
+- Os campos `name`, `url`, `mainTechnology` e `status` são obrigatórios no cadastro e na atualização de portfólios.
 - O campo `status` aceita apenas `Concluido` ou `Em Desenvolvimento`.
-- A API tambem aceita `Concluído` como entrada e normaliza a resposta para `Concluido`.
-- A URL deve ser valida e usar `http` ou `https`.
-- Um mesmo usuario nao pode cadastrar a mesma URL duas vezes.
-- Nome, email e senha sao obrigatorios no cadastro de usuario.
-- A senha deve possuir no minimo 6 caracteres.
-- O email do usuario deve ser unico.
-- O email deve possuir formato valido.
-- O corpo das requisicoes deve ser um JSON valido.
-- Os campos `id` e `userId` sao numericos e seguem sequencia incremental iniciando em `1`.
+- A API também aceita `Concluído` como entrada e normaliza a resposta para `Concluido`.
+- A URL deve ser válida e utilizar `http` ou `https`.
+- Um mesmo usuário não pode cadastrar a mesma URL duas vezes.
+- Nome, e-mail e senha são obrigatórios no cadastro de usuário.
+- A senha deve possuir no mínimo 6 caracteres.
+- O e-mail do usuário deve ser único.
+- O e-mail deve possuir formato válido.
+- O corpo das requisições deve ser um JSON válido.
+- Os campos `id` e `userId` são numéricos e seguem sequência incremental iniciando em `1`.
 
-## Padrao de Mensagens
+## Padrão de Mensagens
 
 - `400`: `Dados invalidos`
 - `401`: `Credenciais invalidas` no login e `Token ausente ou invalido` nas rotas protegidas
 - `403`: `Acesso negado`
 - `404`: `Portfolio nao encontrado`
-- `409`: `Email ja cadastrado` no cadastro de usuario e `URL ja cadastrada para o usuario` no portfolio
+- `409`: `Email ja cadastrado` no cadastro de usuário e `URL ja cadastrada para o usuario` no portfólio
 
-Quando necessario, a API retorna o detalhe da validacao em `error.details`.
+Quando necessário, a API retorna o detalhe da validação em `error.details`.
 
 ## Armazenamento
 
-Os dados sao armazenados em memoria no arquivo [`src/models/database.js`](/C:/ProjetosM20#3/organizador-portfolio/src/models/database.js). Isso significa que, ao reiniciar a aplicacao, os dados sao perdidos.
+Os dados são armazenados em memória no arquivo [src/models/database.js](/C:/ProjetosM20#3/organizador-portfolio/src/models/database.js). Isso significa que, ao reiniciar a aplicação, todos os dados cadastrados são perdidos.
 
 ## Como Executar
 
-### 1. Instalar dependencias
+### 1. Instalar dependências
 
 ```bash
 npm install
@@ -97,7 +101,7 @@ npm install
 npm start
 ```
 
-Para modo desenvolvimento:
+Para executar em modo de desenvolvimento:
 
 ```bash
 npm run dev
@@ -105,16 +109,16 @@ npm run dev
 
 ## Endpoints
 
-### Health
+### Health Check
 
 - `GET /health`
 
-### Autenticacao
+### Autenticação
 
 - `POST /api/auth/register`
 - `POST /api/auth/login`
 
-### Portfolios
+### Portfólios
 
 - `POST /api/portfolios`
 - `GET /api/portfolios`
@@ -122,30 +126,30 @@ npm run dev
 - `PUT /api/portfolios/:id`
 - `DELETE /api/portfolios/:id`
 
-## Autenticacao
+## Autenticação
 
-Os endpoints de portfolio exigem token JWT no header:
+Os endpoints de portfólio exigem um token JWT no cabeçalho da requisição:
 
 ```text
 Authorization: Bearer <token>
 ```
 
-O token e retornado nos endpoints de cadastro e login.
+O token é retornado nos endpoints de cadastro e login.
 
 ## Swagger
 
-A documentacao OpenAPI foi criada em arquivo na pasta [`resources/swagger.yaml`](/C:/ProjetosM20#3/organizador-portfolio/resources/swagger.yaml).
+A documentação OpenAPI está disponível no arquivo [resources/swagger.yaml](/C:/ProjetosM20#3/organizador-portfolio/resources/swagger.yaml).
 
-Endpoints da documentacao:
+Endpoints da documentação:
 
 - UI Swagger: [http://localhost:3000/api/docs](http://localhost:3000/api/docs)
 - Arquivo YAML: [http://localhost:3000/api/docs/swagger.yaml](http://localhost:3000/api/docs/swagger.yaml)
 
-Com a API em execucao, abra a UI Swagger no navegador para visualizar e testar os endpoints.
+Com a API em execução, abra a interface do Swagger no navegador para visualizar e testar os endpoints.
 
 ## Exemplos de Uso
 
-### Cadastro de usuario
+### Cadastro de usuário
 
 ```json
 {
@@ -164,11 +168,11 @@ Com a API em execucao, abra a UI Swagger no navegador para visualizar e testar o
 }
 ```
 
-### Cadastro de portfolio
+### Cadastro de portfólio
 
 ```json
 {
-  "name": "Meu Portfolio React",
+  "name": "Meu Portfólio React",
   "url": "https://meusite.dev/portfolio",
   "mainTechnology": "React",
   "status": "Concluido"
@@ -184,7 +188,7 @@ Com a API em execucao, abra a UI Swagger no navegador para visualizar e testar o
   "data": {
     "id": 1,
     "userId": 1,
-    "name": "Meu Portfolio React",
+    "name": "Meu Portfólio React",
     "url": "https://meusite.dev/portfolio",
     "mainTechnology": "React",
     "status": "Concluido",
@@ -194,7 +198,7 @@ Com a API em execucao, abra a UI Swagger no navegador para visualizar e testar o
 }
 ```
 
-## Resposta Padrao
+## Resposta Padrão
 
 ### Sucesso
 
@@ -221,34 +225,34 @@ Com a API em execucao, abra a UI Swagger no navegador para visualizar e testar o
 
 ## Testes
 
-Para executar os testes automatizados manualmente no terminal, primeiro garanta que as dependencias foram instaladas com `npm install`.
+Para executar os testes automatizados manualmente no terminal, primeiro garanta que as dependências foram instaladas com `npm install`.
 
-Comando principal para rodar a suite de testes de API:
+Comando principal para executar a suíte de testes da API:
 
 ```bash
 npm test
 ```
 
-Esse comando executa os testes da pasta `test` com `Mocha`, fazendo chamadas HTTP na aplicacao com `Supertest` e validando os resultados com `Chai`.
+Esse comando executa os testes da pasta `test` com `Mocha`, realiza chamadas HTTP na aplicação com `Supertest` e valida os resultados com `Chai`.
 
-Voce tambem pode usar o comando equivalente abaixo:
+Você também pode utilizar o comando equivalente abaixo:
 
 ```bash
 npm run test:api
 ```
 
-Para gerar o relatorio HTML com `Mochawesome`, execute:
+Para gerar o relatório HTML com `Mochawesome`, execute:
 
 ```bash
 npm run test:api:report
 ```
 
-Depois da execucao, abra o arquivo [`mochawesome-report/index.html`](/C:/ProjetosM20#3/organizador-portfolio/mochawesome-report/index.html) para visualizar o relatorio dos testes.
+Após a execução, abra o arquivo [mochawesome-report/index.html](/C:/ProjetosM20#3/organizador-portfolio/mochawesome-report/index.html) para visualizar o relatório dos testes.
 
 ## Melhorias Futuras
 
-- persistencia em banco real;
+- persistência em banco de dados real;
 - hash de senha com `bcrypt`;
 - refresh token;
 - filtros por status e tecnologia;
-- paginacao e busca.
+- paginação e busca.
