@@ -1,0 +1,5 @@
+node_modules/
+EPICO_USER_STORIES.md
+CASOS_TESTES.md
+mochawesome-report/
+.env

@@ -1,0 +1,28 @@
+{
+  "name": "organizador-portfolio",
+  "version": "1.0.0",
+  "description": "API REST para organizacao de links de portfolios pessoais.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "mocha \"test/**/*.test.api.js\" --reporter spec",
+    "test:api": "mocha \"test/**/*.test.api.js\" --reporter spec",
+    "test:api:report": "mocha \"test/**/*.test.api.js\" --reporter mochawesome --reporter-options reportDir=mochawesome-report,reportFilename=index,quiet=true,overwrite=true,html=true,json=true"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "swagger-ui-express": "^5.0.1",
+    "yamljs": "^0.3.0"
+  },
+  "devDependencies": {
+    "chai": "^6.2.2",
+    "mocha": "^11.7.5",
+    "mochawesome": "^7.1.4",
+    "supertest": "^7.2.2"
+  }
+}
